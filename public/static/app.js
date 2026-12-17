@@ -684,6 +684,22 @@ function setupEventListeners() {
     const submitIssueBtn = document.getElementById('submit-issue-btn')
     if (submitIssueBtn) submitIssueBtn.addEventListener('click', openSubmitIssueModal)
     
+    // Mobile bottom action bar (mobile-only mirror of header actions)
+    const mNoticeBtn = document.getElementById('m-notice-btn')
+    if (mNoticeBtn) mNoticeBtn.addEventListener('click', () => {
+        if (typeof openNoticeModal === 'function') openNoticeModal()
+    })
+    const mSubmitBtn = document.getElementById('m-submit-issue-btn')
+    if (mSubmitBtn) mSubmitBtn.addEventListener('click', openSubmitIssueModal)
+    const mLoginBtn = document.getElementById('m-login-btn')
+    if (mLoginBtn) mLoginBtn.addEventListener('click', () => {
+        if (typeof showLoginModal === 'function') showLoginModal()
+    })
+    const mRegisterBtn = document.getElementById('m-register-btn')
+    if (mRegisterBtn) mRegisterBtn.addEventListener('click', () => {
+        if (typeof showRegisterModal === 'function') showRegisterModal()
+    })
+    
     // Service button click effects (change to orange on click)
     const serviceBtn1 = document.getElementById('service-btn-1')
     if (serviceBtn1) {
@@ -777,6 +793,16 @@ function updateUITexts() {
     
     const registerBtnText = document.getElementById('register-btn-text')
     if (registerBtnText) registerBtnText.textContent = t.register
+    
+    // Mobile bottom action bar texts
+    const mNoticeText = document.getElementById('m-notice-btn-text')
+    if (mNoticeText) mNoticeText.textContent = t.notice
+    const mSubmitText = document.getElementById('m-submit-issue-btn-text')
+    if (mSubmitText) mSubmitText.textContent = t.submitIssue
+    const mLoginText = document.getElementById('m-login-btn-text')
+    if (mLoginText) mLoginText.textContent = t.login
+    const mRegisterText = document.getElementById('m-register-btn-text')
+    if (mRegisterText) mRegisterText.textContent = t.register
     
     const heroTitle = document.getElementById('hero-title')
     if (heroTitle) heroTitle.textContent = t.title
@@ -1019,19 +1045,19 @@ async function renderMarkets() {
         const hasOutcomes = event.outcomes && event.outcomes.length > 0
         
         let card = '<div class="bg-white rounded-lg shadow-sm hover:shadow-lg transition-all market-card" onclick="openBetModal(' + event.id + ')">'
-        card += '<div class="flex p-2 sm:p-3">'
+        card += '<div class="flex p-2 sm:p-3 card-row">'
         card += '<div class="flex-shrink-0 mr-2">'
-        card += '<img src="' + eventImage + '" alt="' + getCategoryName(category.slug, currentLang) + '" class="w-10 h-10 sm:w-12 sm:h-12 rounded object-cover" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E' + category.icon + '%3C/text%3E%3C/svg%3E\'">'
+        card += '<img src="' + eventImage + '" alt="' + getCategoryName(category.slug, currentLang) + '" class="w-10 h-10 sm:w-12 sm:h-12 rounded object-cover thumb" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E' + category.icon + '%3C/text%3E%3C/svg%3E\'">'
         card += '</div>'
         card += '<div class="flex-1 min-w-0">'
         card += '<div class="flex items-center justify-between mb-1">'
-        card += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">'
+        card += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 market-cat">'
         card += category.icon + ' ' + getCategoryName(category.slug, currentLang)
         card += '</span>'
-        card += '<span class="text-xs font-bold text-green-600">$' + formatNumber(event.total_volume) + '</span>'
+        card += '<span class="text-xs font-bold text-green-600 market-volume">$' + formatNumber(event.total_volume) + '</span>'
         card += '</div>'
         card += '<h3 class="text-xs sm:text-sm font-bold text-gray-900 mb-1 line-clamp-2">' + getEventTitle(event) + '</h3>'
-        card += '<div class="flex items-center text-xs text-gray-500 mb-2">'
+        card += '<div class="flex items-center text-xs text-gray-500 mb-2 market-meta">'
         card += '<i class="far fa-calendar mr-1 text-xs"></i>'
         const resolveDate = event.end_date || event.resolve_date || event.expire_date || '미정'
         const formattedDate = resolveDate !== '미정' ? new Date(resolveDate).toLocaleDateString('ko-KR', {year: 'numeric', month: 'long', day: 'numeric'}) : '미정'
@@ -1060,8 +1086,8 @@ async function renderMarkets() {
                 card += '<div class="relative overflow-hidden rounded-lg ' + btnClass + ' cursor-pointer transition-all duration-300" style="min-height: 48px;">'
                 card += '<div class="absolute inset-0 ' + barClass + '" style="width: ' + barWidth + '%; transition: width 0.3s ease;"></div>'
                 card += '<div class="relative z-10 flex items-center justify-between p-3">'
-                card += '<span class="font-bold text-base text-white drop-shadow-md">' + outcomeName + '</span>'
-                card += '<span class="text-xl font-bold text-white drop-shadow-md">' + displayPercent + '%</span>'
+                card += '<span class="font-bold text-base text-white drop-shadow-md outcome-label">' + outcomeName + '</span>'
+                card += '<span class="text-xl font-bold text-white drop-shadow-md outcome-pct">' + displayPercent + '%</span>'
                 card += '</div>'
                 card += '</div>'
             })
