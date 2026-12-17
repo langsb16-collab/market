@@ -648,6 +648,27 @@
             padding-right: 0;
         }
 
+        /* Outcome buttons: label + % stay on ONE line at every breakpoint
+           (prevents Korean/Chinese labels breaking into vertical characters) */
+        .market-card .outcome-inner {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .market-card .outcome-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+        }
+
+        .market-card .outcome-pct {
+            flex-shrink: 0;
+        }
+
         /* --- DESKTOP (>= 1024px) : dense, full-bleed dashboard --- */
         @media (min-width: 1024px) {
             .app-shell {
@@ -761,8 +782,8 @@
                 padding-right: 10px;
             }
 
-            /* Header: single row, icon buttons */
-            .header-inner { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+            /* Header: aligned with the page gutters (no extra side padding) */
+            .header { padding-left: 0 !important; padding-right: 0 !important; }
 
             /* Tighter hero */
             .hero-section {
@@ -793,78 +814,132 @@
 
             #categories-container h4 { font-size: .7rem !important; white-space: nowrap; }
 
-            /* Markets: 2 dense columns on phone */
+            /* Markets: 2 columns on tablet */
             #markets-container {
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: .5rem !important;
+                gap: .65rem !important;
             }
 
-            .market-card .card-row { padding: .5rem !important; }
-            .market-card .thumb { width: 40px; height: 40px; }
+            .market-card .card-row { padding: .65rem !important; }
+            .market-card .thumb { width: 44px; height: 44px; }
 
             .market-card h3 {
-                font-size: .72rem !important;
-                line-height: 1.3;
+                font-size: .85rem !important;
+                line-height: 1.35;
                 min-height: 0;
             }
 
-            .market-card .market-cat { font-size: .62rem !important; }
-            .market-card .market-volume { font-size: .65rem !important; }
-            .market-card .market-meta { font-size: .6rem !important; }
+            .market-card .market-cat { font-size: .7rem !important; }
+            .market-card .market-volume { font-size: .72rem !important; }
+            .market-card .market-meta { font-size: .68rem !important; }
 
-            .market-card .outcome-label { font-size: .68rem !important; }
-            .market-card .outcome-pct { font-size: .85rem !important; }
-
-            /* Sticky bottom action bar spacing so content isn't hidden */
-            body { padding-bottom: 64px; }
+            /* Outcome buttons: keep label + % on one line, never wrap vertically */
+            .market-card .outcome-btn { min-height: 44px !important; }
+            .market-card .outcome-inner {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 4px !important;
+                padding: .45rem .55rem !important;
+                white-space: nowrap !important;
+            }
+            .market-card .outcome-label { font-size: .82rem !important; }
+            .market-card .outcome-pct { font-size: 1rem !important; }
         }
 
-        /* Bottom action bar: mobile only */
-        .mobile-action-bar { display: none; }
+        /* --- PHONE (< 640px): single-column, large tap targets --- */
+        @media (max-width: 640px) {
+            #markets-container {
+                grid-template-columns: 1fr !important;
+                gap: .6rem !important;
+            }
 
+            .market-card .card-row { padding: .75rem !important; }
+            .market-card .thumb { width: 52px; height: 52px; }
+
+            .market-card h3 {
+                font-size: .95rem !important;
+                line-height: 1.35;
+                min-height: 0;
+            }
+
+            .market-card .market-cat { font-size: .78rem !important; }
+            .market-card .market-volume { font-size: .82rem !important; }
+            .market-card .market-meta { font-size: .76rem !important; }
+
+            .market-card .outcome-btn { min-height: 52px !important; }
+            .market-card .outcome-inner { padding: .55rem .75rem !important; }
+            .market-card .outcome-label { font-size: .95rem !important; }
+            .market-card .outcome-pct { font-size: 1.2rem !important; }
+        }
+
+        /* Header: two rows on mobile (brand+utils, then action buttons) */
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Two-row header only on tablet/phone */
         @media (max-width: 1023px) {
-            .mobile-action-bar {
-                display: flex;
-                position: fixed;
-                left: 0; right: 0; bottom: 0;
-                z-index: 60;
-                background: rgba(255, 255, 255, 0.92);
-                backdrop-filter: saturate(180%) blur(20px);
-                -webkit-backdrop-filter: saturate(180%) blur(20px);
-                border-top: 0.5px solid rgba(0, 0, 0, 0.08);
-                padding: 6px 8px;
-                gap: 6px;
-                justify-content: space-around;
-            }
+            .header-inner { padding-top: .5rem !important; padding-bottom: .5rem !important; }
 
-            body.dark-mode .mobile-action-bar {
-                background: rgba(29, 29, 31, 0.92);
-                border-top: 0.5px solid rgba(255, 255, 255, 0.1);
-            }
+            .header-top { margin-bottom: 8px; }
 
-            .mobile-action-bar button {
-                flex: 1;
+            .header-utils button,
+            .header-utils select {
+                padding: .4rem .5rem !important;
+                font-size: .75rem !important;
+                border-radius: 10px;
+                line-height: 1.1;
+            }
+            #theme-toggle i { font-size: .85rem !important; }
+
+            /* Action buttons: fill the row evenly with compact-but-readable text */
+            .header-actions {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 6px !important;
+                width: 100%;
+            }
+            .header-actions button {
+                width: 100%;
+                padding: .5rem .25rem !important;
+                font-size: .72rem !important;
+                border-radius: 10px;
+                line-height: 1.15;
+                white-space: nowrap;
                 display: flex;
-                flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                gap: 2px;
-                padding: 6px 4px !important;
-                border-radius: 10px;
-                font-size: .6rem !important;
-                font-weight: 700;
-                white-space: nowrap;
+                gap: 3px;
             }
+            .header-actions button i { font-size: .72rem !important; margin-right: 0 !important; }
+            .header-actions button { min-height: 40px; }
+            .header-actions button:active { transform: scale(.96); }
+            .btn-notice:active, .btn-issue:active, .btn-login:active, .btn-register:active {
+                transform: scale(.96);
+                box-shadow: none;
+            }
+            #user-profile { grid-column: 1 / -1; justify-content: flex-end; }
+            .header-inner h1 { font-size: .98rem !important; }
+            .header-top { gap: .5rem; }
+            .header-utils { gap: .4rem !important; }
 
-            .mobile-action-bar i { font-size: .85rem; }
-
-            /* Hide duplicate header buttons on mobile (kept in bottom bar) */
-            .header-actions .hide-on-mobile { display: none !important; }
-
-            /* Raise floating chat widgets above the bottom action bar */
-            #chat-button { bottom: 76px !important; left: 12px !important; width: 52px !important; height: 52px !important; }
+            /* Floating chat widgets sit above the page content (no bottom bar now) */
+            #chat-button { bottom: 16px !important; left: 12px !important; width: 52px !important; height: 52px !important; }
             #chat-button i { font-size: 1.15rem !important; }
-            #chat-window { bottom: 138px !important; left: 12px !important; }
+            #chat-window { bottom: 78px !important; left: 12px !important; }
+        }
+
+        /* Small phones: keep all 4 header buttons readable in one row */
+        @media (max-width: 380px) {
+            .header-actions { gap: 4px !important; }
+            .header-actions button {
+                font-size: .66rem !important;
+                padding: .45rem .12rem !important;
+                gap: 2px !important;
+            }
+            .header-actions button i { font-size: .66rem !important; }
         }
     </style>
 </head>
@@ -872,12 +947,12 @@
     <!-- Header -->
     <header class="header sticky top-0 z-50">
         <div class="header-inner app-shell py-3 sm:py-4">
-            <div class="flex items-center justify-between">
+            <div class="header-top flex items-center justify-between gap-2">
                 <div class="flex items-center space-x-2 sm:space-x-3">
                     <i class="fas fa-chart-line text-accent text-xl sm:text-2xl"></i>
                     <h1 class="text-lg sm:text-2xl font-bold mobile-text">EventBET</h1>
                 </div>
-                <div class="header-actions flex items-center space-x-2 sm:space-x-4">
+                <div class="header-utils flex items-center gap-2 sm:gap-4">
                     <!-- Theme Toggle -->
                     <button id="theme-toggle" class="theme-toggle text-xs sm:text-sm" title="Toggle Dark Mode">
                         <i class="fas fa-moon" id="theme-icon"></i>
@@ -889,32 +964,34 @@
                         <option value="zh">🇨🇳 ZH</option>
                         <option value="ja">🇯🇵 JA</option>
                     </select>
-                    <!-- Notice Button - Orange -->
-                    <button id="notice-btn" class="btn-notice hide-on-mobile text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
-                        <i class="fas fa-bullhorn mr-1 sm:mr-2"></i>
-                        <span id="notice-btn-text">공지</span>
+                </div>
+            </div>
+            <div class="header-actions flex items-center gap-2 sm:gap-4">
+                <!-- Notice Button - Orange -->
+                <button id="notice-btn" class="btn-notice text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
+                    <i class="fas fa-bullhorn mr-1 sm:mr-2"></i>
+                    <span id="notice-btn-text">공지</span>
+                </button>
+                <!-- Submit Issue Button - Green -->
+                <button id="submit-issue-btn" class="btn-issue text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
+                    <i class="fas fa-plus-circle mr-1 sm:mr-2"></i>
+                    <span id="submit-issue-btn-text">이슈 등록</span>
+                </button>
+                <!-- Login Button - Blue -->
+                <button id="login-btn" class="btn-login text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
+                    <i class="fas fa-sign-in-alt mr-1 sm:mr-2"></i>
+                    <span id="login-btn-text">로그인</span>
+                </button>
+                <!-- Register Button - Purple -->
+                <button id="register-btn" class="btn-register text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
+                    <i class="fas fa-user-plus mr-1 sm:mr-2"></i>
+                    <span id="register-btn-text">회원가입</span>
+                </button>
+                <div id="user-profile" class="hidden flex items-center space-x-2">
+                    <span id="user-name" class="text-xs sm:text-sm font-semibold"></span>
+                    <button id="logout-btn" class="btn-primary text-xs sm:text-sm px-2 py-1 rounded-lg font-semibold">
+                        <i class="fas fa-sign-out-alt"></i>
                     </button>
-                    <!-- Submit Issue Button - Green -->
-                    <button id="submit-issue-btn" class="btn-issue hide-on-mobile text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
-                        <i class="fas fa-plus-circle mr-1 sm:mr-2"></i>
-                        <span id="submit-issue-btn-text">이슈 등록</span>
-                    </button>
-                    <!-- Login Button - Blue -->
-                    <button id="login-btn" class="btn-login hide-on-mobile text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
-                        <i class="fas fa-sign-in-alt mr-1 sm:mr-2"></i>
-                        <span id="login-btn-text">로그인</span>
-                    </button>
-                    <!-- Register Button - Purple -->
-                    <button id="register-btn" class="btn-register hide-on-mobile text-xs sm:text-sm px-3 py-1 sm:px-4 sm:py-2 rounded-lg font-semibold shadow-lg mobile-text">
-                        <i class="fas fa-user-plus mr-1 sm:mr-2"></i>
-                        <span id="register-btn-text">회원가입</span>
-                    </button>
-                    <div id="user-profile" class="hidden flex items-center space-x-2">
-                        <span id="user-name" class="text-xs sm:text-sm font-semibold"></span>
-                        <button id="logout-btn" class="btn-primary text-xs sm:text-sm px-2 py-1 rounded-lg font-semibold">
-                            <i class="fas fa-sign-out-alt"></i>
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -1452,26 +1529,6 @@
 
     <!-- Popup Container -->
     <div id="popup-container"></div>
-
-    <!-- Mobile Action Bar (mobile only) -->
-    <nav class="mobile-action-bar" id="mobile-action-bar" aria-label="Mobile actions">
-        <button id="m-notice-btn" class="btn-notice" type="button">
-            <i class="fas fa-bullhorn"></i>
-            <span id="m-notice-btn-text">공지</span>
-        </button>
-        <button id="m-submit-issue-btn" class="btn-issue" type="button">
-            <i class="fas fa-plus-circle"></i>
-            <span id="m-submit-issue-btn-text">이슈 등록</span>
-        </button>
-        <button id="m-login-btn" class="btn-login" type="button">
-            <i class="fas fa-sign-in-alt"></i>
-            <span id="m-login-btn-text">로그인</span>
-        </button>
-        <button id="m-register-btn" class="btn-register" type="button">
-            <i class="fas fa-user-plus"></i>
-            <span id="m-register-btn-text">회원가입</span>
-        </button>
-    </nav>
 
     <!-- Chat Button (Fixed Bottom Left) -->
     <button id="chat-button" class="fixed bottom-6 left-6 z-50 w-16 h-16 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-2xl" style="background: linear-gradient(135deg, #B2EBF2 0%, #80DEEA 100%);">

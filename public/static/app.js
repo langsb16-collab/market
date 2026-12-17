@@ -684,22 +684,6 @@ function setupEventListeners() {
     const submitIssueBtn = document.getElementById('submit-issue-btn')
     if (submitIssueBtn) submitIssueBtn.addEventListener('click', openSubmitIssueModal)
     
-    // Mobile bottom action bar (mobile-only mirror of header actions)
-    const mNoticeBtn = document.getElementById('m-notice-btn')
-    if (mNoticeBtn) mNoticeBtn.addEventListener('click', () => {
-        if (typeof openNoticeModal === 'function') openNoticeModal()
-    })
-    const mSubmitBtn = document.getElementById('m-submit-issue-btn')
-    if (mSubmitBtn) mSubmitBtn.addEventListener('click', openSubmitIssueModal)
-    const mLoginBtn = document.getElementById('m-login-btn')
-    if (mLoginBtn) mLoginBtn.addEventListener('click', () => {
-        if (typeof showLoginModal === 'function') showLoginModal()
-    })
-    const mRegisterBtn = document.getElementById('m-register-btn')
-    if (mRegisterBtn) mRegisterBtn.addEventListener('click', () => {
-        if (typeof showRegisterModal === 'function') showRegisterModal()
-    })
-    
     // Service button click effects (change to orange on click)
     const serviceBtn1 = document.getElementById('service-btn-1')
     if (serviceBtn1) {
@@ -793,16 +777,6 @@ function updateUITexts() {
     
     const registerBtnText = document.getElementById('register-btn-text')
     if (registerBtnText) registerBtnText.textContent = t.register
-    
-    // Mobile bottom action bar texts
-    const mNoticeText = document.getElementById('m-notice-btn-text')
-    if (mNoticeText) mNoticeText.textContent = t.notice
-    const mSubmitText = document.getElementById('m-submit-issue-btn-text')
-    if (mSubmitText) mSubmitText.textContent = t.submitIssue
-    const mLoginText = document.getElementById('m-login-btn-text')
-    if (mLoginText) mLoginText.textContent = t.login
-    const mRegisterText = document.getElementById('m-register-btn-text')
-    if (mRegisterText) mRegisterText.textContent = t.register
     
     const heroTitle = document.getElementById('hero-title')
     if (heroTitle) heroTitle.textContent = t.title
@@ -1083,9 +1057,9 @@ async function renderMarkets() {
                 const displayPercent = isYes ? percentCalc.yesPct : percentCalc.noPct;
                 const barWidth = isYes ? parseFloat(percentCalc.yesPct) : parseFloat(percentCalc.noPct);
                 
-                card += '<div class="relative overflow-hidden rounded-lg ' + btnClass + ' cursor-pointer transition-all duration-300" style="min-height: 48px;">'
+                card += '<div class="relative overflow-hidden rounded-lg ' + btnClass + ' cursor-pointer transition-all duration-300 outcome-btn" style="min-height: 48px;">'
                 card += '<div class="absolute inset-0 ' + barClass + '" style="width: ' + barWidth + '%; transition: width 0.3s ease;"></div>'
-                card += '<div class="relative z-10 flex items-center justify-between p-3">'
+                card += '<div class="relative z-10 flex items-center justify-between p-3 outcome-inner">'
                 card += '<span class="font-bold text-base text-white drop-shadow-md outcome-label">' + outcomeName + '</span>'
                 card += '<span class="text-xl font-bold text-white drop-shadow-md outcome-pct">' + displayPercent + '%</span>'
                 card += '</div>'
